@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sign Up — Electric Cooperative Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --main-accent: #1e97fd;
+      --card-radius: .75rem;
+      --box-border: #e6e9ee;
+      --text-secondary: #495057;
+    }
+
+    html,body { height: 100%; }
+    body {
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#fbfdff 0%, #f7fbff 60%, #ffffff 100%);
+      color: #212529;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Navbar*/
+    .navbar {
+      background-color: #fff !important;
+      border-bottom: 1px solid var(--box-border);
+    }
+    .navbar .nav-link { color: #212529 !important; }
+    .navbar .nav-link.active, .navbar .nav-link:hover { color: var(--main-accent) !important; }
+
+    /* Centered card */
+    .signup-wrap {
+      min-height: calc(100vh - 72px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 2rem 1rem;
+    }
+    .signup-card {
+      width:100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--box-border);
+      box-shadow: 0 12px 30px rgba(18,38,63,0.06);
+      padding: 1.25rem;
+    }
+    .form-section-title { font-weight:700; font-size:1.05rem; margin-bottom:.5rem; }
+
+    /* Stepper */
+    .stepper {
+      display:flex;
+      gap:.5rem;
+      margin-bottom:1rem;
+      align-items:center;
+      justify-content:center;
+    }
+    .step {
+      width:28px;
+      height:28px;
+      border-radius:50%;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background:#f1f6ff;
+      color:var(--main-accent);
+      font-weight:700;
+      border:1px solid rgba(30,151,253,0.08);
+    }
+    .step.active { background: linear-gradient(90deg,var(--main-accent),#1675cb); color:#fff; box-shadow:0 6px 18px rgba(30,151,253,0.08); }
+
+    .step-panel { padding-top:.75rem; padding-bottom:.25rem; }
+
+    /* Password strength */
+    .pw-strength {
+      height:8px;
+      border-radius:6px;
+      background:#eceef3;
+      overflow:hidden;
+    }
+    .pw-strength-bar {
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg,#ff4d4f,#ffbb00,#1e97fd);
+      transition: width .3s ease;
+    }
+    .muted { color:var(--text-secondary); }
+
+    /* File input display */
+    .file-list { font-size:.92rem; color:var(--text-secondary); }
+
+    @media (max-width: 576px) {
+      .signup-card { padding: 1rem; }
+      .stepper { gap:.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="https://similarpng.com/_next/image?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2022%2F01%2FLetter-E-new-logo-icon-on-transparent-background-PNG.png&w=750&q=75" alt="logo" width="32" height="32" class="me-2">
+        Electric Coop
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="energy-monitoring.html" class="nav-link">Energy Monitoring</a></li>
+          <li class="nav-item"><a href="view-bills.html" class="nav-link">Bills and Payments</a></li>
+          <li class="nav-item"><a href="signup.html" class="nav-link active">Sign Up</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Signup form card -->
+  <div class="signup-wrap">
+    <div class="signup-card" role="main" aria-labelledby="signupTitle">
+      <h2 id="signupTitle" style="font-weight:700; text-align:center; margin-bottom:.25rem;">Member Registration</h2>
+      <p class="muted text-center mb-3">Apply for a cooperative account — complete all required fields and upload documents.</p>
+
+      <!-- Stepper -->
+      <div class="stepper" aria-hidden="true">
+        <div class="step active" data-step="1">1</div>
+        <div class="step" data-step="2">2</div>
+        <div class="step" data-step="3">3</div>
+        <div class="step" data-step="4">4</div>
+      </div>
+
+      <!-- Multi-step form -->
+      <form id="signupForm" novalidate>
+        <!-- STEP 1: Personal Information -->
+        <div class="step-panel" data-step="1">
+          <div class="form-section-title">Section 1 — Personal Information</div>
+          <div class="row g-2">
+            <div class="col-12 mb-2">
+              <label class="form-label">Full Name <span class="text-danger">*</span></label>
+              <input id="fullName" name="fullName" type="text" class="form-control" placeholder="Juan Dela Cruz" required>
+              <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+              <input id="dob" name="dob" type="date" class="form-control" required>
+              <div class="invalid-feedback">Please enter your date of birth.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Contact Number <span class="text-danger">*</span></label>
+              <input id="contact" name="contact" type="tel" class="form-control" placeholder="09xxxxxxxxx" pattern="^[0-9+ -]{7,20}$" required>
+              <div class="invalid-feedback">Please enter a valid contact number.</div>
+            </div>
+
+            <div class="col-12 mb-2">
+              <label class="form-label">Email Address <span class="text-danger">*</span></label>
+              <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" required>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="step-panel d-none" data-step="2">
+          <div class="form-section-title">Section 2 — Address Information</div>
+          <div class="row g-2">
+            <div class="col-12 mb-2">
+              <label class="form-label">Street Address <span class="text-danger">*</span></label>
+              <input id="street" name="street" type="text" class="form-control" placeholder="123 Main St, Lot # ..." required>
+              <div class="invalid-feedback">Please provide your street address.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Barangay <span class="text-danger">*</span></label>
+              <select id="barangay" name="barangay" class="form-select" required>
+                <option value="">Select Barangay</option>
+                <option>Barangay 1</option>
+                <option>Barangay 2</option>
+                <option>Barangay 3</option>
+                <option>Others</option>
+              </select>
+              <div class="invalid-feedback">Please choose a barangay.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Municipality / City <span class="text-danger">*</span></label>
+              <input id="city" name="city" type="text" class="form-control" required>
+              <div class="invalid-feedback">Please provide municipality or city.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Province <span class="text-danger">*</span></label>
+              <input id="province" name="province" type="text" class="form-control" required>
+              <div class="invalid-feedback">Please provide province.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Zip Code</label>
+              <input id="zipcode" name="zipcode" type="text" class="form-control" pattern="^[0-9]{4,6}$" placeholder="e.g. 1000">
+              <div class="invalid-feedback">Enter a valid zip code (numbers only).</div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="step-panel d-none" data-step="3">
+          <div class="form-section-title">Section 3 — Account Details</div>
+          <div class="row g-2">
+            <div class="col-12 mb-2">
+              <label class="form-label">Desired Account Number <span class="text-danger">*</span></label>
+              <input id="desiredAccount" name="desiredAccount" type="text" class="form-control" placeholder="ACCT-XXXXX" required>
+              <div class="invalid-feedback">Please choose a desired account number.</div>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Password <span class="text-danger">*</span></label>
+              <input id="password" name="password" type="password" class="form-control" minlength="8" placeholder="Create a strong password" required>
+              <div class="invalid-feedback">Password must be at least 8 characters.</div>
+              <div class="mt-2 pw-strength" aria-hidden="true">
+                <div id="pwBar" class="pw-strength-bar" style="width:0%"></div>
+              </div>
+              <small id="pwNote" class="muted">Use at least 8 characters with a mix of letters, numbers & symbols.</small>
+            </div>
+
+            <div class="col-md-6 mb-2">
+              <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+              <input id="confirmPassword" name="confirmPassword" type="password" class="form-control" minlength="8" placeholder="Re-type password" required>
+              <div class="invalid-feedback">Passwords must match.</div>
+            </div>
+
+            <div class="col-12 mb-2">
+              <label class="form-label">Connection Type <span class="text-danger">*</span></label>
+              <select id="connectionType" name="connectionType" class="form-select" required>
+                <option value="">Select connection type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Industrial</option>
+              </select>
+              <div class="invalid-feedback">Please select connection type.</div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="step-panel d-none" data-step="4">
+          <div class="form-section-title">Section 4 — Requirements</div>
+          <div class="row g-2">
+            <div class="col-12 mb-2">
+              <label class="form-label">Valid ID (upload) <span class="text-danger">*</span></label>
+              <input id="idUpload" name="idUpload" type="file" accept=".jpg,.jpeg,.png,.pdf" class="form-control" required>
+              <div class="file-list mt-1" id="idFileName">No file chosen</div>
+              <div class="invalid-feedback">Please upload a valid ID.</div>
+            </div>
+
+            <div class="col-12 mb-2">
+              <label class="form-label">Proof of Address (upload) <span class="text-danger">*</span></label>
+              <input id="poaUpload" name="poaUpload" type="file" accept=".jpg,.jpeg,.png,.pdf" class="form-control" required>
+              <div class="file-list mt-1" id="poaFileName">No file chosen</div>
+              <div class="invalid-feedback">Please upload proof of address.</div>
+            </div>
+
+            <div class="col-12 mb-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="terms" required>
+                <label class="form-check-label" for="terms">I agree to the <a href="terms.html">Terms and Conditions</a> and the <a href="privacy.html">Privacy Policy</a> <span class="text-danger">*</span></label>
+                <div class="invalid-feedback">You must accept the terms to proceed.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div>
+            <button type="button" id="prevBtn" class="btn btn-outline-secondary" disabled>&larr; Previous</button>
+          </div>
+          <div class="d-flex gap-2">
+            <button type="button" id="nextBtn" class="btn btn-primary">Next &rarr;</button>
+            <button type="submit" id="submitBtn" class="btn btn-success d-none">Submit Application</button>
+          </div>
+        </div>
+
+        <div class="text-center mt-3">
+          <small class="muted">Already a member? <a href="login.html" style="color:var(--main-accent); font-weight:600;">Sign In</a></small>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <div class="mb-3"><i class="bi bi-check-circle-fill text-success" style="font-size:42px"></i></div>
+          <h5 class="mb-1">Application Submitted</h5>
+          <p class="muted">Thank you. Your application has been submitted and is under review. We will contact you via the email or phone you provided.</p>
+          <div class="d-grid"><a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+
+      const form = document.getElementById('signupForm');
+      const steps = Array.from(document.querySelectorAll('.step-panel'));
+      const stepIndicators = Array.from(document.querySelectorAll('.step'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submitBtn = document.getElementById('submitBtn');
+      let currentStep = 0;
+
+      function showStep(index) {
+        steps.forEach((s, i) => {
+          s.classList.toggle('d-none', i !== index);
+        });
+        stepIndicators.forEach((si, i) => {
+          si.classList.toggle('active', i === index);
+        });
+
+        prevBtn.disabled = index === 0;
+        nextBtn.classList.toggle('d-none', index === steps.length - 1);
+        submitBtn.classList.toggle('d-none', index !== steps.length - 1);
+      }
+
+      function validateCurrentStep() {
+        const currentPanel = steps[currentStep];
+        const requiredFields = Array.from(currentPanel.querySelectorAll('[required]'));
+        let ok = true;
+        requiredFields.forEach(field => {
+          field.classList.remove('is-invalid');
+          if (!field.checkValidity()) {
+            field.classList.add('is-invalid');
+            ok = false;
+          }
+
+          if (field.id === 'confirmPassword') {
+            const pw = document.getElementById('password').value;
+            if (field.value !== pw) {
+              field.classList.add('is-invalid');
+              ok = false;
+            }
+          }
+        });
+        return ok;
+      }
+
+      nextBtn.addEventListener('click', function () {
+        if (!validateCurrentStep()) return;
+        if (currentStep < steps.length - 1) {
+          currentStep++;
+          showStep(currentStep);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      prevBtn.addEventListener('click', function () {
+        if (currentStep > 0) {
+          currentStep--;
+          showStep(currentStep);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+
+      const pwInput = document.getElementById('password');
+      const pwBar = document.getElementById('pwBar');
+      const pwNote = document.getElementById('pwNote');
+
+      function scorePassword(pw) {
+        let score = 0;
+        if (!pw) return 0;
+        // length
+        if (pw.length >= 8) score += 1;
+        if (pw.length >= 12) score += 1;
+        // variety
+        if (/[a-z]/.test(pw)) score += 1;
+        if (/[A-Z]/.test(pw)) score += 1;
+        if (/[0-9]/.test(pw)) score += 1;
+        if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+        return Math.min(score, 6);
+      }
+
+      function updatePwBar() {
+        const val = pwInput.value;
+        const score = scorePassword(val);
+        const percent = Math.round((score / 6) * 100);
+        pwBar.style.width = percent + '%';
+        if (percent < 40) {
+          pwBar.style.background = 'linear-gradient(90deg,#ff4d4f,#ff8a00)';
+          pwNote.textContent = 'Weak — use more characters and a mix of letters, numbers & symbols.';
+        } else if (percent < 75) {
+          pwBar.style.background = 'linear-gradient(90deg,#ffbb00,#1e97fd)';
+          pwNote.textContent = 'Fair — consider adding uppercase letters or symbols.';
+        } else {
+          pwBar.style.background = 'linear-gradient(90deg,#1e97fd,#00b894)';
+          pwNote.textContent = 'Strong password.';
+        }
+      }
+      if (pwInput) {
+        pwInput.addEventListener('input', updatePwBar);
+      }
+
+      // File input behavior (display file name)
+      const idUpload = document.getElementById('idUpload');
+      const poaUpload = document.getElementById('poaUpload');
+      const idFileName = document.getElementById('idFileName');
+      const poaFileName = document.getElementById('poaFileName');
+
+      function showFileName(input, target) {
+        if (!input || !target) return;
+        input.addEventListener('change', () => {
+          const f = input.files && input.files[0];
+          target.textContent = f ? f.name : 'No file chosen';
+          if (f) input.classList.remove('is-invalid');
+        });
+      }
+      showFileName(idUpload, idFileName);
+      showFileName(poaUpload, poaFileName);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!validateCurrentStep()) return;
+
+        const allRequired = Array.from(form.querySelectorAll('[required]'));
+        let ok = true;
+        allRequired.forEach(f => {
+          if (!f.checkValidity()) {
+            f.classList.add('is-invalid');
+            ok = false;
+          }
+        });
+
+        // Check password confirm globally
+        const confirmPw = document.getElementById('confirmPassword');
+        if (confirmPw && confirmPw.value !== pwInput.value) {
+          confirmPw.classList.add('is-invalid');
+          ok = false;
+        }
+
+        if (!ok) {
+          // find first invalid and navigate there
+          const firstInvalid = form.querySelector('.is-invalid');
+          if (firstInvalid) {
+            // determine step of that invalid input
+            const panel = firstInvalid.closest('.step-panel');
+            if (panel) {
+              const idx = steps.indexOf(panel);
+              if (idx >= 0) { currentStep = idx; showStep(currentStep); }
+              firstInvalid.focus();
+            }
+          }
+          return;
+        }
+
+        // Show success modal
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        successModal.show();
+
+        // Reset form after small delay (simulated)
+        setTimeout(() => {
+          form.reset();
+          pwBar.style.width = '0%';
+          idFileName.textContent = 'No file chosen';
+          poaFileName.textContent = 'No file chosen';
+          currentStep = 0;
+          showStep(0);
+        }, 800);
+      });
+
+      // Initialize
+      showStep(currentStep);
+
+      // Accessibility: allow Enter to proceed on inputs in step panels (but don't submit)
+      document.querySelectorAll('.step-panel input').forEach(inp => {
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            nextBtn.click();
+          }
+        });
+      });
+
+      // Keep navbar active highlighting behavior consistent
+      document.querySelectorAll('.navbar .nav-link').forEach(n => {
+        n.addEventListener('click', () => {
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

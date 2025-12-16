@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Account Settings — Electric Cooperative Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --main-accent: #1e97fd;
+      --main-box-border: #dee2e6;
+      --card-radius: .6rem;
+      --muted: #6c757d;
+      --text-dark: #212529;
+      --bg-light: #ffffff;
+    }
+
+    html,body { height: 100%; }
+    body {
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#fbfdff 0%, #ffffff 100%);
+      color: var(--text-dark);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--bg-light) !important;
+      border-bottom: 1px solid var(--main-box-border);
+    }
+    .navbar .nav-link { color: var(--text-dark) !important; }
+    .navbar .nav-link.active, .navbar .nav-link:hover { color: var(--main-accent) !important; }
+
+    .container-fluid { padding-top: 1rem; padding-bottom: 2rem; }
+
+    /* Sidebar */
+    .sidebar { border-right: 1px solid var(--main-box-border); padding: 1rem 0; min-height: calc(100vh - 72px); }
+    .sidebar .nav-link { color: var(--muted); display:flex; gap:.6rem; align-items:center; padding:.6rem 1rem; border-radius:.5rem; }
+    .sidebar .nav-link.active { background: linear-gradient(90deg,var(--main-accent),#1675cb); color:#fff; box-shadow: 0 3px 12px rgba(30,151,253,0.08); }
+
+    /* Page header */
+    .page-title { font-weight:700; font-size:1.25rem; margin-bottom:.25rem; }
+    .page-sub { color:var(--muted); margin-bottom: .9rem; }
+
+    /* Cards / panels */
+    .panel {
+      background: #fff;
+      border: 1px solid var(--main-box-border);
+      border-radius: var(--card-radius);
+      padding: 1rem;
+      box-shadow: 0 6px 18px rgba(18,38,63,0.03);
+    }
+    .section-title { font-weight:700; margin-bottom:.5rem; }
+
+    .profile-pic {
+      width:96px;
+      height:96px;
+      border-radius:12px;
+      object-fit:cover;
+      border:1px solid var(--main-box-border);
+      background:#f8fafc;
+    }
+    .file-note { font-size:.9rem; color:var(--muted); }
+
+    .small-muted { color:var(--muted); font-size:.92rem; }
+
+    /* Active sessions table*/
+    .sessions-table td { vertical-align: middle; }
+
+    /* Toggles */
+    .form-switch .form-check-input { cursor: pointer; }
+
+    @media (max-width: 991.98px) {
+      .sidebar { display:none; }
+    }
+
+    /* Dark mode support*/
+    body.theme-dark {
+      background: #0b1220;
+      color: #e9eef8;
+    }
+    body.theme-dark .panel {
+      background: #071021;
+      border-color: #142230;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="https://similarpng.com/_next/image?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2022%2F01%2FLetter-E-new-logo-icon-on-transparent-background-PNG.png&w=750&q=75" alt="" width="32" height="32" class="me-2">
+        Electric Coop
+      </a>
+
+      <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="energy-monitoring.html" class="nav-link">Energy Monitoring</a></li>
+          <li class="nav-item"><a href="view-bills.html" class="nav-link">Bills and Payments</a></li>
+          <li class="nav-item"><a href="account-settings.html" class="nav-link active">Account Settings</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Offcanvas sidebar for mobile -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarLabel">
+    <div class="offcanvas-header">
+      <h5 id="sidebarLabel">Menu</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="nav flex-column">
+        <a class="nav-link" href="energy-monitoring.html"><i class="bi bi-graph-up-arrow me-2"></i> Energy Monitoring</a>
+        <a class="nav-link" href="report-outage.html"><i class="bi bi-exclamation-triangle me-2"></i> Report Outage</a>
+        <a class="nav-link" href="view-bills.html"><i class="bi bi-credit-card me-2"></i> Bills and Payments</a>
+        <a class="nav-link active" href="account-settings.html"><i class="bi bi-gear me-2"></i> Account Settings</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row g-4">
+      <!-- Sidebar (desktop) -->
+      <aside class="col-lg-3 d-none d-lg-block sidebar">
+        <nav class="nav flex-column px-2">
+          <a class="nav-link" href="energy-monitoring.html"><i class="bi bi-graph-up-arrow"></i> Energy Monitoring</a>
+          <a class="nav-link" href="report-outage.html"><i class="bi bi-exclamation-triangle"></i> Report Outage</a>
+          <a class="nav-link" href="view-bills.html"><i class="bi bi-credit-card"></i> Bills and Payments</a>
+          <a class="nav-link active" href="account-settings.html"><i class="bi bi-gear"></i> Account Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main content -->
+      <main class="col-lg-9">
+        <div class="page-title">Account Settings</div>
+        <div class="page-sub">Manage your profile, security settings, notifications, and preferences</div>
+
+        <div class="panel mb-3">
+          <!-- Tabs -->
+          <ul class="nav nav-tabs" id="settingsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="true">
+                <i class="bi bi-person-circle me-1"></i> Profile
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab" aria-controls="security" aria-selected="false">
+                <i class="bi bi-shield-lock me-1"></i> Security
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications" type="button" role="tab" aria-controls="notifications" aria-selected="false">
+                <i class="bi bi-bell me-1"></i> Notifications
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="preferences-tab" data-bs-toggle="tab" data-bs-target="#preferences" type="button" role="tab" aria-controls="preferences" aria-selected="false">
+                <i class="bi bi-sliders me-1"></i> Preferences
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content mt-3" id="settingsTabsContent">
+            <!-- PROFILE TAB -->
+            <div class="tab-pane fade show active" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+              <div class="row g-3">
+                <div class="col-lg-4">
+                  <div class="text-center">
+                    <img id="profilePreview" src="https://via.placeholder.com/96x96.png?text=Avatar" alt="Profile picture" class="profile-pic mb-2" />
+                    <div class="mb-2">
+                      <input class="form-control form-control-sm" id="profileUpload" type="file" accept="image/*" style="display:none">
+                      <button class="btn btn-outline-secondary btn-sm" id="changePicBtn"><i class="bi bi-upload me-1"></i> Upload</button>
+                      <button class="btn btn-outline-danger btn-sm d-none" id="removePicBtn"><i class="bi bi-trash me-1"></i> Remove</button>
+                    </div>
+                    <div class="file-note">Recommended: 300x300px, JPG/PNG. Max 2MB</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-8">
+                  <form id="profileForm" novalidate>
+                    <div class="mb-2">
+                      <label class="form-label">Account Number</label>
+                      <input type="text" class="form-control" value="ACCT-001234" readonly>
+                    </div>
+
+                    <div class="row g-2">
+                      <div class="col-md-6 mb-2">
+                        <label class="form-label">Full Name</label>
+                        <input id="profileName" name="profileName" type="text" class="form-control" required>
+                        <div class="invalid-feedback">Please enter your full name.</div>
+                      </div>
+                      <div class="col-md-6 mb-2">
+                        <label class="form-label">Email</label>
+                        <input id="profileEmail" name="profileEmail" type="email" class="form-control" required>
+                        <div class="invalid-feedback">Please enter a valid email.</div>
+                      </div>
+
+                      <div class="col-md-6 mb-2">
+                        <label class="form-label">Contact Number</label>
+                        <input id="profileContact" name="profileContact" type="tel" class="form-control" required>
+                        <div class="invalid-feedback">Please enter a contact number.</div>
+                      </div>
+                      <div class="col-md-6 mb-2">
+                        <label class="form-label">Street Address</label>
+                        <input id="profileStreet" name="profileStreet" type="text" class="form-control">
+                      </div>
+
+                      <div class="col-md-4 mb-2">
+                        <label class="form-label">Barangay</label>
+                        <input id="profileBrgy" name="profileBrgy" class="form-control">
+                      </div>
+                      <div class="col-md-4 mb-2">
+                        <label class="form-label">Municipality / City</label>
+                        <input id="profileCity" name="profileCity" class="form-control">
+                      </div>
+                      <div class="col-md-4 mb-2">
+                        <label class="form-label">Province</label>
+                        <input id="profileProvince" name="profileProvince" class="form-control">
+                      </div>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end mt-2">
+                      <button type="button" class="btn btn-outline-secondary" id="profileCancel">Cancel</button>
+                      <button type="submit" class="btn btn-primary" id="profileSave" style="background:var(--main-accent); border-color:var(--main-accent);">Update Profile</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- SECURITY TAB -->
+            <div class="tab-pane fade" id="security" role="tabpanel" aria-labelledby="security-tab">
+              <div class="row g-3">
+                <div class="col-lg-7">
+                  <div class="panel mb-3">
+                    <div class="section-title">Change Password</div>
+                    <form id="passwordForm" novalidate>
+                      <div class="mb-2">
+                        <label class="form-label">Current Password</label>
+                        <input id="currentPassword" type="password" class="form-control" required>
+                        <div class="invalid-feedback">Enter current password.</div>
+                      </div>
+                      <div class="mb-2">
+                        <label class="form-label">New Password</label>
+                        <input id="newPassword" type="password" class="form-control" minlength="8" required>
+                        <div class="invalid-feedback">New password must be at least 8 characters.</div>
+                      </div>
+                      <div class="mb-2">
+                        <label class="form-label">Confirm New Password</label>
+                        <input id="confirmNewPassword" type="password" class="form-control" required>
+                        <div class="invalid-feedback">Passwords must match.</div>
+                      </div>
+
+                      <div class="d-flex gap-2 justify-content-end mt-2">
+                        <button type="reset" class="btn btn-outline-secondary">Reset</button>
+                        <button type="submit" class="btn btn-primary" style="background:var(--main-accent); border-color:var(--main-accent);">Change Password</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div class="panel mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <div class="section-title">Two-Factor Authentication (2FA)</div>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="toggle2fa">
+                      </div>
+                    </div>
+                    <div class="small-muted">Enable 2FA for an extra layer of security. You will receive codes via SMS or authenticator app depending on your setup.</div>
+                    <div class="mt-3">
+                      <button id="configure2fa" class="btn btn-outline-secondary btn-sm d-none">Configure 2FA</button>
+                      <button id="save2fa" class="btn btn-primary btn-sm ms-auto d-none">Save</button>
+                    </div>
+                  </div>
+
+                  <div class="panel">
+                    <div class="section-title">Active Sessions</div>
+                    <div class="small-muted mb-2">List of currently signed-in devices. Expire sessions you don't recognize.</div>
+
+                    <div class="table-responsive">
+                      <table class="table sessions-table table-borderless mb-0">
+                        <thead>
+                          <tr class="small-muted">
+                            <th>Device</th>
+                            <th>IP</th>
+                            <th>Location</th>
+                            <th>Last Active</th>
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody id="sessionsList">
+                          <tr>
+                            <td>Chrome on Windows</td>
+                            <td>203.0.113.12</td>
+                            <td>Metro Manila</td>
+                            <td>2025-12-05 09:02</td>
+                            <td><button class="btn btn-sm btn-outline-danger btn-logout">Log out</button></td>
+                          </tr>
+                          <tr>
+                            <td>Safari on iPhone</td>
+                            <td>198.51.100.22</td>
+                            <td>Laguna</td>
+                            <td>2025-12-03 21:10</td>
+                            <td><button class="btn btn-sm btn-outline-danger btn-logout">Log out</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3">
+                      <button id="logoutAll" class="btn btn-danger btn-sm">Logout All Sessions</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-5">
+                  <div class="panel">
+                    <div class="section-title">Security Tips</div>
+                    <ul class="small-muted mb-0">
+                      <li>Use a strong and unique password.</li>
+                      <li>Enable two-factor authentication for your account.</li>
+                      <li>Do not share OTPs or passwords over email or SMS.</li>
+                      <li>Log out of public/ shared devices after use.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- NOTIFICATIONS TAB -->
+            <div class="tab-pane fade" id="notifications" role="tabpanel" aria-labelledby="notifications-tab">
+              <div class="row g-3">
+                <div class="col-lg-8">
+                  <div class="panel">
+                    <div class="section-title">Email Notifications</div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input notify-toggle" type="checkbox" id="emailBillReady" data-channel="email" data-key="billReady">
+                      <label class="form-check-label" for="emailBillReady">Bill Ready</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input notify-toggle" type="checkbox" id="emailPaymentReceived" data-channel="email" data-key="paymentReceived">
+                      <label class="form-check-label" for="emailPaymentReceived">Payment Received</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input notify-toggle" type="checkbox" id="emailOutage" data-channel="email" data-key="outageUpdates">
+                      <label class="form-check-label" for="emailOutage">Outage Updates</label>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="section-title">SMS Notifications</div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input notify-toggle" type="checkbox" id="smsBillReady" data-channel="sms" data-key="billReady">
+                      <label class="form-check-label" for="smsBillReady">Bill Ready</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input notify-toggle" type="checkbox" id="smsPaymentReceived" data-channel="sms" data-key="paymentReceived">
+                      <label class="form-check-label" for="smsPaymentReceived">Payment Received</label>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input notify-toggle" type="checkbox" id="smsOutage" data-channel="sms" data-key="outageUpdates">
+                      <label class="form-check-label" for="smsOutage">Outage Updates</label>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="form-check form-switch mb-2">
+                      <input class="form-check-input" type="checkbox" id="pushNotifications">
+                      <label class="form-check-label" for="pushNotifications">Enable Push Notifications</label>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3">
+                      <button id="saveNotifications" class="btn btn-primary">Save Changes</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="panel">
+                    <div class="section-title">Notification Settings Help</div>
+                    <div class="small-muted">Choose how you'd like to receive important updates. SMS messages may incur carrier fees. Push notifications require enabling on your device.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PREFERENCES TAB -->
+            <div class="tab-pane fade" id="preferences" role="tabpanel" aria-labelledby="preferences-tab">
+              <div class="row g-3">
+                <div class="col-lg-8">
+                  <div class="panel">
+                    <div class="section-title">General Preferences</div>
+
+                    <div class="mb-3">
+                      <label class="form-label">Language</label>
+                      <select id="prefLanguage" class="form-select">
+                        <option value="en" selected>English</option>
+                        <option value="tl">Filipino / Tagalog</option>
+                        <option value="es">Spanish</option>
+                      </select>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label">Bill Delivery Preference</label>
+                      <div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="billDelivery" id="deliveryEmail" value="email" checked>
+                          <label class="form-check-label" for="deliveryEmail">Email</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="billDelivery" id="deliverySms" value="sms">
+                          <label class="form-check-label" for="deliverySms">SMS</label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input" type="radio" name="billDelivery" id="deliveryBoth" value="both">
+                          <label class="form-check-label" for="deliveryBoth">Both</label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label">Payment Reminders (days before due date)</label>
+                      <input id="prefReminder" type="number" min="1" max="30" class="form-control" value="3">
+                    </div>
+
+                    <div class="mb-3">
+                      <label class="form-label">Theme</label>
+                      <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="themeToggle">
+                        <label class="form-check-label" for="themeToggle">Enable Dark Theme (optional)</label>
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3">
+                      <button id="savePreferences" class="btn btn-primary">Save Changes</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4">
+                  <div class="panel">
+                    <div class="section-title">Preferences Help</div>
+                    <div class="small-muted">Set your language, how you receive bills, and reminders. Dark theme is optional for better readability in low light.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div> <!-- end tab-content -->
+        </div> <!-- end tabs panel -->
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="border-top py-3">
+    <div class="container d-flex justify-content-between">
+      <small class="text-muted">© 2025 Electric Cooperative</small>
+      <small class="text-muted">Need help? <a href="contact.html" style="color:var(--main-accent)">Contact support</a></small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      // PROFILE: image upload & preview
+      const changePicBtn = document.getElementById('changePicBtn');
+      const profileUpload = document.getElementById('profileUpload');
+      const profilePreview = document.getElementById('profilePreview');
+      const removePicBtn = document.getElementById('removePicBtn');
+
+      changePicBtn.addEventListener('click', () => profileUpload.click());
+      profileUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          alert('Please upload an image file (JPG/PNG).');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          profilePreview.src = ev.target.result;
+          removePicBtn.classList.remove('d-none');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removePicBtn.addEventListener('click', () => {
+        profilePreview.src = 'https://via.placeholder.com/96x96.png?text=Avatar';
+        profileUpload.value = '';
+        removePicBtn.classList.add('d-none');
+      });
+
+      // PROFILE: submit handler
+      const profileForm = document.getElementById('profileForm');
+      profileForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        // basic validation
+        const name = document.getElementById('profileName');
+        const email = document.getElementById('profileEmail');
+        let ok = true;
+        [name, email].forEach(f => {
+          f.classList.remove('is-invalid');
+          if (!f.value.trim()) {
+            f.classList.add('is-invalid'); ok = false;
+          }
+        });
+        if (!ok) return;
+        // simulate save
+        showToast('Profile updated successfully.');
+      });
+
+      document.getElementById('profileCancel').addEventListener('click', () => {
+        // reset demo values if needed
+        profileForm.reset();
+      });
+
+      // PASSWORD change
+      const passwordForm = document.getElementById('passwordForm');
+      passwordForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const cur = document.getElementById('currentPassword');
+        const nw = document.getElementById('newPassword');
+        const cnf = document.getElementById('confirmNewPassword');
+        [cur, nw, cnf].forEach(i => i.classList.remove('is-invalid'));
+        let ok = true;
+        if (!cur.value) { cur.classList.add('is-invalid'); ok = false; }
+        if (!nw.value || nw.value.length < 8) { nw.classList.add('is-invalid'); ok = false; }
+        if (cnf.value !== nw.value) { cnf.classList.add('is-invalid'); ok = false; }
+        if (!ok) return;
+        // simulate change password
+        cur.value = nw.value = cnf.value = '';
+        showToast('Password changed successfully.');
+      });
+
+      // 2FA toggle demo
+      const toggle2fa = document.getElementById('toggle2fa');
+      toggle2fa.addEventListener('change', function () {
+        if (this.checked) {
+          if (confirm('Enable Two-Factor Authentication? You will be asked to configure an authenticator or SMS.')) {
+            showToast('Two-Factor Authentication enabled (demo).');
+          } else {
+            this.checked = false;
+          }
+        } else {
+          if (confirm('Disable Two-Factor Authentication?')) {
+            showToast('Two-Factor Authentication disabled (demo).');
+          } else {
+            this.checked = true;
+          }
+        }
+      });
+
+      // Active sessions: logout single / all
+      function attachSessionHandlers() {
+        document.querySelectorAll('.btn-logout').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const row = e.currentTarget.closest('tr');
+            if (!row) return;
+            if (confirm('Log out this session?')) {
+              row.remove();
+              showToast('Session logged out.');
+            }
+          });
+        });
+      }
+      attachSessionHandlers();
+
+      document.getElementById('logoutAll').addEventListener('click', () => {
+        if (confirm('Log out all sessions except this one?')) {
+          const tbody = document.getElementById('sessionsList');
+          tbody.innerHTML = '<tr><td colspan="5" class="small-muted">No other active sessions.</td></tr>';
+          showToast('All sessions logged out.');
+        }
+      });
+
+      // Notifications toggles: persist to localStorage (demo)
+      const notifyToggles = document.querySelectorAll('.notify-toggle');
+      notifyToggles.forEach(t => {
+        const channel = t.dataset.channel;
+        const key = t.dataset.key;
+        const storageKey = 'notify_' + channel + '_' + key;
+        // init
+        t.checked = localStorage.getItem(storageKey) === '1';
+        t.addEventListener('change', () => {
+          localStorage.setItem(storageKey, t.checked ? '1' : '0');
+        });
+      });
+
+      document.getElementById('saveNotifications').addEventListener('click', () => {
+        showToast('Notification preferences saved.');
+      });
+
+      // Preferences: theme toggle and save
+      const themeToggle = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('pref_theme') || 'light';
+      if (savedTheme === 'dark') {
+        document.body.classList.add('theme-dark');
+        themeToggle.checked = true;
+      }
+      themeToggle.addEventListener('change', () => {
+        if (themeToggle.checked) {
+          document.body.classList.add('theme-dark');
+          localStorage.setItem('pref_theme', 'dark');
+        } else {
+          document.body.classList.remove('theme-dark');
+          localStorage.setItem('pref_theme', 'light');
+        }
+      });
+
+      document.getElementById('savePreferences').addEventListener('click', () => {
+        // persist some demo prefs
+        const lang = document.getElementById('prefLanguage').value;
+        const reminder = document.getElementById('prefReminder').value;
+        localStorage.setItem('pref_lang', lang);
+        localStorage.setItem('pref_reminder', reminder);
+        showToast('Preferences saved.');
+      });
+
+      // small helper: toast notification (temporary)
+      function showToast(message, ms = 3000) {
+        const toast = document.createElement('div');
+        toast.className = 'toast align-items-center text-bg-white border shadow-sm';
+        toast.style.position = 'fixed';
+        toast.style.right = '20px';
+        toast.style.bottom = '20px';
+        toast.style.zIndex = 9999;
+        toast.innerHTML = `<div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="Close"></button>
+        </div>`;
+        document.body.appendChild(toast);
+        const bsToast = new bootstrap.Toast(toast, { delay: ms });
+        bsToast.show();
+        toast.querySelector('.btn-close').addEventListener('click', () => {
+          bsToast.hide();
+        });
+        toast.addEventListener('hidden.bs.toast', () => toast.remove());
+      }
+
+      // Keep tab state persistent across refreshes (optional)
+      const tabEl = document.querySelectorAll('#settingsTabs button[data-bs-toggle="tab"]');
+      tabEl.forEach(btn => {
+        btn.addEventListener('shown.bs.tab', (e) => {
+          localStorage.setItem('account_settings_active_tab', e.target.id);
+        });
+      });
+      const lastTab = localStorage.getItem('account_settings_active_tab');
+      if (lastTab) {
+        const tabBtn = document.getElementById(lastTab);
+        if (tabBtn) {
+          const tab = new bootstrap.Tab(tabBtn);
+          tab.show();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Electric Cooperative Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --main-light: #ffffff;
+            --main-card-bg: #f8f9fa;
+            --main-hero-light: rgba(255, 255, 255, 0.151);
+            --main-accent: #1e97fd;
+            --main-box-light: #f5f5f5;
+            --main-box-border: #dee2e6;
+            --text-dark: #212529;
+            --text-secondary: #495057;
+        }
+        body {
+            background-color: var(--main-light);
+            color: var(--text-dark);
+        }
+        .navbar {
+            background-color: var(--main-light) !important;
+            border-bottom: 1px solid var(--main-box-border);
+        }
+        .navbar .navbar-brand {
+            font-weight: 500;
+            font-size: 1.25rem;
+            letter-spacing: .5px;
+            color: var(--text-dark) !important;
+        }
+        .navbar .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 400;
+            font-size: 1rem;
+            letter-spacing: .5px;
+        }
+        .navbar .nav-link.active,
+        .navbar .nav-link:focus,
+        .navbar .nav-link:hover {
+            color: var(--main-accent) !important;
+        }
+
+        /* HERO SECTION */
+        .hero-bg {
+            background: linear-gradient(var(--main-hero-light), var(--main-hero-light)),
+                        url('https://i0.wp.com/thecooperator.news/wp-content/uploads/2022/07/US-electric-cooperatives-will-benefit-from-broadband-support-Internet-photo..jpg?resize=780%2C256&ssl=1') center center/cover no-repeat;
+            min-height: 400px;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding-top: 56px;
+            padding-bottom: 56px;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        .hero-content .btn {
+            min-width: 150px;
+            margin: 0 0.25rem;
+            font-size: 1.03rem;
+            font-weight: 500;
+            border-radius: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,.17);
+        }
+        .btn-hero {
+            background: var(--main-accent);
+            color: #fff;
+            border: none;
+        }
+        .btn-hero:hover {
+            background: #1675cb;
+            color: #fff;
+        }
+        .btn-outline-hero {
+            background: transparent;
+            color: var(--main-accent);
+            border: 2px solid var(--main-accent);
+        }
+        .btn-outline-hero:hover {
+            background: var(--main-accent);
+            color: #fff;
+        }
+        /* Rates Banner */
+        .rates-banner {
+            background: var(--main-card-bg);
+            padding: 1.2rem 0;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-top: 1px solid var(--main-box-border);
+            border-bottom: 1px solid var(--main-box-border);
+        }
+        .rate-item {
+            background: transparent;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 140px;
+            margin: 0.5rem 0;
+        }
+        .rate-item .rate-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--main-accent);
+            line-height: 1;
+        }
+        .rate-item .rate-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .features-row {
+            background: var(--main-box-light);
+            border-top: 1px solid var(--main-box-border);
+            padding: 2.2rem 0 2.3rem 0;
+        }
+        .feature-box {
+            background: var(--main-light);
+            border-radius: 0.75rem;
+            padding: 32px 22px 28px 22px;
+            text-align: center;
+            border: 1px solid var(--main-box-border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .feature-box:hover {
+            border-color: var(--main-accent);
+            box-shadow: 0 4px 12px rgba(30,151,253,0.15);
+        }
+        .feature-icon {
+            font-size: 2.7rem;
+            color: var(--main-accent);
+            margin-bottom: 12px;
+        }
+        .feature-box h5 {
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .feature-box p {
+            margin: 12px 0 22px 0;
+            font-size: 1.009rem;
+            color: var(--text-secondary);
+        }
+        .feature-box .btn {
+            margin-top: auto;
+            border-radius: 1.7rem;
+            font-size: 1.02rem;
+            padding-left: 1.6rem;
+            padding-right: 1.6rem;
+        }
+        .feature-box .btn-feature {
+            background: var(--main-accent);
+            color: #fff;
+            border: none;
+        }
+        .feature-box .btn-feature:hover {
+            background: #1675cb;
+        }
+      
+        .navbar-toggler {
+            border-color: rgba(0,0,0,.1);
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #f7fbfe;
+            padding: 56px 0;
+            text-align: center;
+            border-top: 1px solid var(--main-box-border);
+            border-bottom: 1px solid var(--main-box-border);
+        }
+        .cta-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(30,151,253,0.08);
+            color: var(--main-accent);
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            border: 4px solid rgba(30,151,253,0.06);
+        }
+        .cta-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-dark);
+        }
+        .cta-section p {
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto 1.25rem;
+            font-size: 1rem;
+        }
+        .btn-cta {
+            background: linear-gradient(180deg, var(--main-accent), #1675cb);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 28px;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(30,151,253,0.12);
+        }
+        .btn-cta:hover {
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--main-light);
+            color: var(--text-secondary);
+            padding: 48px 0 36px;
+            border-top: 1px solid var(--main-box-border);
+        }
+        .footer .footer-brand {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            color: var(--text-secondary);
+        }
+        .footer .footer-brand img {
+            width: 36px;
+            height: 36px;
+        }
+        .footer h6 {
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: var(--main-accent);
+        }
+        .footer .list-unstyled li {
+            margin-bottom: 8px;
+            font-size: 0.96rem;
+        }
+        .footer .contact-info p {
+            margin-bottom: 6px;
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--main-box-border);
+            padding-top: 14px;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 767.98px) {
+            .cta-section { padding: 36px 0; }
+            .cta-badge { width: 56px; height: 56px; font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="https://similarpng.com/_next/image?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2022%2F01%2FLetter-E-new-logo-icon-on-transparent-background-PNG.png&w=750&q=75" alt="" width="32" height="32" class="me-2">
+                Electric Coop
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                    <li class="nav-item"><a href="about-us.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li class="nav-item"><a href="login.html" class="nav-link">Sign In</a></li>
+                    <li class="nav-item"><a href="signup.html" class="nav-link">Sign Up</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-bg">
+        <div class="hero-content container">
+            <h1>Power Up Your Life with Electric Coop</h1>
+            <p>Become a member-consumer and contribute to a brighter and better future.</p>
+            <div>
+                <a href="signup.html" class="btn btn-hero me-2"><i class="bi bi-person-plus"></i> Apply Now</a>
+                <a href="view-bills.html" class="btn btn-outline-hero"><i class="bi bi-cash-coin"></i> Know Your Bill</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RATES BANNER -->
+    <div class="rates-banner">
+        <div class="rate-item">
+            <div class="rate-value">₱8.2322</div>
+            <div class="rate-label">Residential</div>
+        </div>
+        <div class="rate-item">
+            <div class="rate-value">₱7.3864</div>
+            <div class="rate-label">Low Voltage</div>
+        </div>
+        <div class="rate-item">
+            <div class="rate-value">₱6.2382</div>
+            <div class="rate-label">High Voltage</div>
+        </div>
+        <div class="rate-item">
+            <div class="rate-value">₱4.2384</div>
+            <div class="rate-label">Generation Charge</div>
+        </div>
+    </div>
+
+    <div class="features-row">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h5>Energy Monitoring</h5>
+                        <p>Track your electricity consumption and monitor your power usage patterns in real-time.</p>
+                        <a href="energy-monitoring.html" class="btn btn-feature">View Usage</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <div class="feature-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                        <h5>Report Outage</h5>
+                        <p>Report power interruptions or service disruptions in your area quickly and easily.</p>
+                        <a href="report-outage.html" class="btn btn-feature">Report Now</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <div class="feature-icon"><i class="bi bi-credit-card"></i></div>
+                        <h5>Bills and Payments</h5>
+                        <p>Understand your bill and locate a payment center near you.</p>
+                        <a href="view-bills.html" class="btn btn-feature">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <div class="feature-icon"><i class="bi bi-telephone-forward"></i></div>
+                        <h5>Contact Us</h5>
+                        <p>We'd love to talk about how we can help you.</p>
+                        <a href="#" class="btn btn-feature">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA SECTION-->
+    <section class="cta-section">
+        <div class="container text-center">
+            <div class="cta-badge mx-auto">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <h2>Ready to get started?</h2>
+            <p>Join thousands of other members who are enjoying reliable power and excellent service.</p>
+            <a href="signup.html" class="btn btn-cta">Create an Account</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer">
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <div class="footer-brand">
+                        <img src="https://similarpng.com/_next/image?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2022%2F01%2FLetter-E-new-logo-icon-on-transparent-background-PNG.png&w=750&q=75" alt="logo">
+                        <div>
+                            <h6 class="mb-1">Electric Coop</h6>
+                            <p class="mb-0">Empowering our community with reliable, sustainable, and affordable energy solutions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <h6>Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Residential Rates</a></li>
+                        <li><a href="#">Commercial Services</a></li>
+                        <li><a href="#">Outage Reporting</a></li>
+                        <li><a href="#">Energy Efficiency</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <h6>Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">Payment Centers</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4">
+                    <h6>Connect</h6>
+                    <div class="contact-info">
+                        <p class="mb-1">24/7 Hotline: <strong>(555) 123-4567</strong></p>
+                        <p class="mb-1">Email: <a href="mailto:support@electriccoop.com">support@electriccoop.com</a></p>
+                        <p class="mb-0">Address: 123 Power St., Camarines Sur</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center mt-4">
+                &copy; <span id="year"></span> Electric Coop. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

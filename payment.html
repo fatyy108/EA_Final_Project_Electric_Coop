@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Payment Gateway — Electric Cooperative Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root{
+      --main-accent: #1e97fd;
+      --main-box-border: #dee2e6;
+      --text-dark: #212529;
+      --text-secondary: #495057;
+      --card-radius: .6rem;
+    }
+    body{
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: #fff;
+      color: var(--text-dark);
+    }
+    .navbar{ background: #fff; border-bottom: 1px solid var(--main-box-border); }
+    .navbar .nav-link.active, .navbar .nav-link:hover{ color: var(--main-accent) !important; }
+
+    .sidebar { border-right: 1px solid var(--main-box-border); padding: 1rem 0; min-height: calc(100vh - 56px); }
+    .sidebar .nav-link { color: var(--text-secondary); padding: .6rem 1rem; border-radius: .5rem; }
+    .sidebar .nav-link.active { background: linear-gradient(90deg,var(--main-accent),#1675cb); color: #fff; }
+
+    .page-title{ font-weight:700; font-size:1.25rem; }
+
+    .summary-card {
+      border: 1px solid var(--main-box-border);
+      border-radius: var(--card-radius);
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+      background: linear-gradient(180deg,#fff,#f8fbff);
+    }
+
+    .method-option { border: 1px solid var(--main-box-border); border-radius: .5rem; padding: .6rem; cursor: pointer; }
+    .method-option input { margin-right: .6rem; }
+    .method-option.active { border-color: rgba(30,151,253,.18); box-shadow: 0 6px 18px rgba(30,151,253,.06); background: #fff; }
+
+    .panel {
+      border: 1px solid var(--main-box-border);
+      border-radius: var(--card-radius);
+      padding: 1rem;
+      background: #fff;
+    }
+
+    .secure-badge {
+      display:inline-flex;
+      gap:.5rem;
+      align-items:center;
+      padding:.35rem .6rem;
+      border-radius:999px;
+      background: rgba(30,151,253,.08);
+      color: var(--main-accent);
+      font-weight:600;
+    }
+
+    .instructions { background: linear-gradient(180deg,#fff,#fbfdff); }
+
+    .recent-table tbody tr td{ vertical-align: middle; }
+
+    /* Small utilities */
+    .muted { color: var(--text-secondary); font-size:.95rem; }
+
+    @media (max-width: 991.98px){
+      .sidebar{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR (same across site) -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="https://similarpng.com/_next/image?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2022%2F01%2FLetter-E-new-logo-icon-on-transparent-background-PNG.png&w=750&q=75" alt="logo" width="32" height="32" class="me-2">
+        Electric Coop
+      </a>
+
+      <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"
+              aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="energy-monitoring.html">Energy Monitoring</a></li>
+          <li class="nav-item"><a class="nav-link active" href="view-bills.html">Bills and Payments</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Sign In</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Offcanvas sidebar for mobile -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarLabel">
+    <div class="offcanvas-header">
+      <h5 id="sidebarLabel">Menu</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav class="nav flex-column">
+        <a class="nav-link" href="energy-monitoring.html"><i class="bi bi-graph-up-arrow me-2"></i> Energy Monitoring</a>
+        <a class="nav-link" href="report-outage.html"><i class="bi bi-exclamation-triangle me-2"></i> Report Outage</a>
+        <a class="nav-link active" href="view-bills.html"><i class="bi bi-credit-card me-2"></i> Bills and Payments</a>
+        <a class="nav-link" href="account-settings.html"><i class="bi bi-gear me-2"></i> Account Settings</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container-fluid py-3">
+    <div class="row g-4">
+      <!-- Sidebar (desktop) -->
+      <aside class="col-lg-3 d-none d-lg-block sidebar">
+        <nav class="nav flex-column">
+          <a class="nav-link" href="energy-monitoring.html"><i class="bi bi-graph-up-arrow me-2"></i> Energy Monitoring</a>
+          <a class="nav-link" href="report-outage.html"><i class="bi bi-exclamation-triangle me-2"></i> Report Outage</a>
+          <a class="nav-link active" href="view-bills.html"><i class="bi bi-credit-card me-2"></i> Bills and Payments</a>
+          <a class="nav-link" href="account-settings.html"><i class="bi bi-gear me-2"></i> Account Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main -->
+      <main class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <div class="page-title">Payment Gateway</div>
+            <div class="muted">Securely pay your bill — all transactions are processed over HTTPS</div>
+          </div>
+          <div class="secure-badge"><i class="bi bi-shield-lock-fill"></i> Secure (HTTPS)</div>
+        </div>
+
+        <!-- Bill summary -->
+        <div class="summary-card mb-3">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <div class="small-muted">Account Number</div>
+              <div style="font-weight:700;">ACCT-001234</div>
+
+              <div class="row mt-2">
+                <div class="col-6">
+                  <div class="small-muted">Amount Due</div>
+                  <div style="font-weight:800; font-size:1.4rem;">₱3,395.40</div>
+                </div>
+                <div class="col-6">
+                  <div class="small-muted">Due Date</div>
+                  <div>2025-12-15 <span class="badge bg-warning text-dark ms-2">Due in 8 days</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+              <div class="muted">Amount to pay</div>
+              <div style="font-weight:900; font-size:1.6rem; color:var(--main-accent);">₱3,395.40</div>
+              <div class="mt-2">
+                <a href="view-bills.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-file-earmark-text me-1"></i> View Statement</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <!-- Left column: method selection + form + confirmation -->
+          <div class="col-lg-8">
+            <div class="panel mb-3">
+              <div class="mb-2" style="font-weight:700;">Select Payment Method</div>
+
+              <form id="paymentMethodsForm" class="row g-2" onsubmit="return false;">
+                <div class="col-12">
+                  <div class="d-grid gap-2">
+                    <label class="method-option d-flex align-items-center" data-method="teller">
+                      <input type="radio" name="method" value="teller" checked>
+                      <div><i class="bi bi-person-badge me-2 fs-4 text-secondary"></i></div>
+                      <div>
+                        <div style="font-weight:600;">Cooperative Teller (Walk-in)</div>
+                        <div class="muted">Pay in person at our office, present your account number</div>
+                      </div>
+                    </label>
+
+                    <label class="method-option d-flex align-items-center" data-method="bank">
+                      <input type="radio" name="method" value="bank">
+                      <div><i class="bi bi-bank me-2 fs-4 text-secondary"></i></div>
+                      <div>
+                        <div style="font-weight:600;">Bank Transfer</div>
+                        <div class="muted">Instapay / PESONet — transfer to our account, then enter reference</div>
+                      </div>
+                    </label>
+
+                    <label class="method-option d-flex align-items-center" data-method="ewallet">
+                      <input type="radio" name="method" value="ewallet">
+                      <div><i class="bi bi-phone me-2 fs-4 text-secondary"></i></div>
+                      <div>
+                        <div style="font-weight:600;">E-Wallet (GCash, PayMaya)</div>
+                        <div class="muted">Scan QR or transfer to merchant wallet</div>
+                      </div>
+                    </label>
+
+                    <label class="method-option d-flex align-items-center" data-method="card">
+                      <input type="radio" name="method" value="card">
+                      <div><i class="bi bi-credit-card-2-front me-2 fs-4 text-secondary"></i></div>
+                      <div>
+                        <div style="font-weight:600;">Credit / Debit Card</div>
+                        <div class="muted">Visa, Mastercard — processed securely via payment gateway</div>
+                      </div>
+                    </label>
+
+                    <label class="method-option d-flex align-items-center" data-method="otc">
+                      <input type="radio" name="method" value="otc">
+                      <div><i class="bi bi-shop me-2 fs-4 text-secondary"></i></div>
+                      <div>
+                        <div style="font-weight:600;">Over-the-Counter</div>
+                        <div class="muted">7‑Eleven, Bayad, SM/Robinsons partners — pay in person</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Dynamic payment forms -->
+            <div class="panel mb-3">
+              <div style="font-weight:700;" id="formTitle">Payment Details — Cooperative Teller</div>
+              <div class="muted mb-2">Fill required fields for the chosen payment method.</div>
+
+              <form id="dynamicPaymentForm" novalidate>
+                <!-- Shared hidden inputs -->
+                <input type="hidden" id="selectedMethod" name="selectedMethod" value="teller">
+
+                <!-- E-Wallet fields -->
+                <div class="method-form d-none" id="form-ewallet" aria-hidden="true">
+                  <div class="mb-3">
+                    <label for="ewalletAccount" class="form-label">E-Wallet Account / Mobile Number <span class="text-danger">*</span></label>
+                    <input id="ewalletAccount" name="ewalletAccount" type="tel" class="form-control" placeholder="09xxxxxxxxx or +63xxxxxxxxxx" pattern="^[0-9+ -]{7,20}$">
+                    <div class="invalid-feedback">Enter a valid mobile number or e-wallet account.</div>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-md-6 mb-3">
+                      <label for="ewalletAmount" class="form-label">Amount (PHP) <span class="text-danger">*</span></label>
+                      <input id="ewalletAmount" name="ewalletAmount" type="number" min="0.01" step="0.01" class="form-control" value="3395.40" required>
+                      <div class="invalid-feedback">Enter the amount to pay.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label for="ewalletRef" class="form-label">Reference Number <span class="text-danger">*</span></label>
+                      <input id="ewalletRef" name="ewalletRef" type="text" class="form-control" placeholder="e.g. GCash TRX #..." required>
+                      <div class="invalid-feedback">Enter the transaction reference from your wallet.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bank fields -->
+                <div class="method-form d-none" id="form-bank" aria-hidden="true">
+                  <div class="mb-3">
+                    <label for="bankName" class="form-label">Bank Name <span class="text-danger">*</span></label>
+                    <select id="bankName" name="bankName" class="form-select" required>
+                      <option value="">Select Bank</option>
+                      <option>BDO</option>
+                      <option>BPI</option>
+                      <option>Banco de Oro</option>
+                      <option>UnionBank</option>
+                      <option>Other</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a bank.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="bankAccountName" class="form-label">Account Name (on bank)</label>
+                    <input id="bankAccountName" name="bankAccountName" type="text" class="form-control" placeholder="Name used in transfer">
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="bankRef" class="form-label">Reference Number / Transaction ID <span class="text-danger">*</span></label>
+                    <input id="bankRef" name="bankRef" type="text" class="form-control" placeholder="e.g. 20251212ABC123" required>
+                    <div class="invalid-feedback">Reference number required to reconcile your payment.</div>
+                  </div>
+                </div>
+
+                <!-- Card fields -->
+                <div class="method-form d-none" id="form-card" aria-hidden="true">
+                  <div class="mb-3">
+                    <label for="cardNumber" class="form-label">Card Number <span class="text-danger">*</span></label>
+                    <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" class="form-control" placeholder="4242 4242 4242 4242" required>
+                    <div class="invalid-feedback">Enter your card number (no spaces required, will be masked).</div>
+                  </div>
+
+                  <div class="row g-2">
+                    <div class="col-6 mb-3">
+                      <label for="cardExpiry" class="form-label">Expiry (MM/YY) <span class="text-danger">*</span></label>
+                      <input id="cardExpiry" name="cardExpiry" type="text" inputmode="numeric" maxlength="5" class="form-control" placeholder="MM/YY" required>
+                      <div class="invalid-feedback">Enter expiry in MM/YY format.</div>
+                    </div>
+                    <div class="col-6 mb-3">
+                      <label for="cardCvv" class="form-label">CVV <span class="text-danger">*</span></label>
+                      <input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" maxlength="4" class="form-control" placeholder="123" required>
+                      <div class="invalid-feedback">Enter the CVV (3 or 4 digits).</div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="cardHolder" class="form-label">Cardholder Name</label>
+                    <input id="cardHolder" name="cardHolder" type="text" autocomplete="cc-name" class="form-control" placeholder="Name on the card">
+                  </div>
+
+                  <div class="form-text muted">We do not store your card details. Card details are submitted directly to the payment gateway over a secure connection (PCI-compliant).</div>
+                </div>
+
+                <!-- Over-the-counter (OTC) instructions capture -->
+                <div class="method-form d-none" id="form-otc" aria-hidden="true">
+                  <div class="mb-3">
+                    <label for="otcPartner" class="form-label">Partner / Outlet</label>
+                    <select id="otcPartner" name="otcPartner" class="form-select">
+                      <option>7-Eleven (CLiQQ)</option>
+                      <option>Bayad Center</option>
+                      <option>SM Payment Center</option>
+                      <option>Robinsons</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="otcRef" class="form-label">Reference / OR Number (after payment)</label>
+                    <input id="otcRef" name="otcRef" type="text" class="form-control" placeholder="Enter OR / receipt number (optional)">
+                  </div>
+
+                  <div class="form-text muted">Bring printed statement or show your account number at the payment counter.</div>
+                </div>
+
+                <!-- Cooperative Teller note (default) -->
+                <div class="method-form d-none" id="form-teller" aria-hidden="true">
+                  <div class="mb-3">
+                    <label class="form-label">In-person Payment</label>
+                    <div class="muted">Visit our cooperative office during business hours. Bring your account number and a valid ID. A receipt (OR) will be issued upon payment.</div>
+                  </div>
+                </div>
+
+              </form>
+            </div>
+
+            <!-- Confirmation box -->
+            <div class="panel mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div style="font-weight:700;">Payment Confirmation</div>
+                <small class="muted">Review before confirming</small>
+              </div>
+
+              <div id="confirmationDetails" class="mb-3">
+                <div><strong>Method:</strong> <span id="confMethod">Cooperative Teller (Walk-in)</span></div>
+                <div><strong>Account:</strong> ACCT-001234</div>
+                <div><strong>Amount:</strong> ₱<span id="confAmount">3395.40</span></div>
+                <div><strong>Reference:</strong> <span id="confRef">—</span></div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button id="confirmPaymentBtn" class="btn btn-primary" style="background:var(--main-accent); border-color:var(--main-accent);">
+                  <i class="bi bi-check2-circle me-1"></i> Confirm Payment
+                </button>
+                <button id="cancelBtn" class="btn btn-outline-secondary">Cancel</button>
+              </div>
+
+              <div class="mt-3 muted small">
+                <strong>Security Notice:</strong> Payments are processed over secure connections. Do not share OTP or full card details over email or chat. For card payments we only transmit card data to the payment gateway; we do not store card PAN/CVV on our servers.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: instructions / sidebar -->
+          <div class="col-lg-4">
+            <div class="panel mb-3 instructions">
+              <div style="font-weight:700;">Payment Instructions</div>
+              <hr>
+              <div class="mb-2">
+                <strong>Cooperative Teller</strong>
+                <div class="muted">Visit our office. Bring account number and present ID. Obtain official receipt (OR).</div>
+              </div>
+
+              <div class="mb-2">
+                <strong>Bank Transfer</strong>
+                <div class="muted">Transfer to our account. Include your account number in the reference. Save the transaction reference and enter it above so we can reconcile.</div>
+              </div>
+
+              <div class="mb-2">
+                <strong>E-Wallet</strong>
+                <div class="muted">Open your wallet app, scan our QR or transfer. Enter the reference number from your transaction into the field after payment.</div>
+              </div>
+
+              <div class="mb-2">
+                <strong>Card Payments</strong>
+                <div class="muted">We use a PCI-compliant payment gateway to securely process card payments. Your card data is sent directly to the gateway (no local storage).</div>
+              </div>
+
+              <div class="mb-2">
+                <strong>Over-the-Counter</strong>
+                <div class="muted">Go to partner outlets and present your account number. Keep receipt and enter reference in the OTC field to reconcile.</div>
+              </div>
+
+              <hr>
+              <div class="muted small">
+                For assistance, contact our billing support: <br>
+                <strong>billing@electriccoop.ph</strong> | <a href="tel:+6325551234">+63 2 555 1234</a>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div style="font-weight:700;">Trust & Safety</div>
+              <hr>
+              <div class="muted small">
+                <ul class="mb-0">
+                  <li>All payments are processed over HTTPS and secure gateways.</li>
+                  <li>We do not store CVV or full PAN numbers.</li>
+                  <li>Always verify the OR / reference you receive from payment partner.</li>
+                  <li>Report suspicious requests to our support team immediately.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent transactions -->
+        <div class="panel mt-4">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div style="font-weight:700;">Recent Transactions</div>
+            <div class="muted small">Latest payments and attempts</div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table recent-table table-borderless align-middle mb-0">
+              <thead>
+                <tr class="muted small">
+                  <th>Date</th>
+                  <th>Method</th>
+                  <th>Reference / OR</th>
+                  <th class="text-end">Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2025-11-30</td>
+                  <td>Online (Card)</td>
+                  <td>#OR-7592</td>
+                  <td class="text-end">₱1,000.00</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>2025-10-28</td>
+                  <td>Bank Transfer</td>
+                  <td>TRANS-20251028-AB12</td>
+                  <td class="text-end">₱2,980.00</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>2025-09-14</td>
+                  <td>GCash</td>
+                  <td>GCASH-987654321</td>
+                  <td class="text-end">₱500.00</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>2025-08-21</td>
+                  <td>Over-the-counter</td>
+                  <td>RCPT-54321</td>
+                  <td class="text-end">₱3,120.00</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+                <tr>
+                  <td>2025-07-11</td>
+                  <td>Cooperative Teller</td>
+                  <td>OR-6980</td>
+                  <td class="text-end">₱2,990.00</td>
+                  <td><span class="badge bg-success">Paid</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="border-top py-3 mt-4">
+    <div class="container d-flex justify-content-between">
+      <small class="text-muted">© 2025 Electric Cooperative</small>
+      <small class="text-muted">Need help? <a href="contact.html" style="color:var(--main-accent)">Contact support</a></small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    
+    (function(){
+      const methodLabels = Array.from(document.querySelectorAll('.method-option'));
+      const methodForms = Array.from(document.querySelectorAll('.method-form'));
+      const selectedMethodInput = document.getElementById('selectedMethod');
+      const formTitle = document.getElementById('formTitle');
+      const confMethod = document.getElementById('confMethod');
+      const confRef = document.getElementById('confRef');
+      const confAmount = document.getElementById('confAmount');
+
+      // Helper: show form by id suffix
+      function showMethodForm(method){
+        methodForms.forEach(el => {
+          if (el.id === 'form-' + method) {
+            el.classList.remove('d-none');
+            el.removeAttribute('aria-hidden');
+          } else {
+            el.classList.add('d-none');
+            el.setAttribute('aria-hidden','true');
+          }
+        });
+        selectedMethodInput.value = method;
+
+      
+        const labelText = {
+          teller: 'Cooperative Teller (Walk-in)',
+          bank: 'Bank Transfer',
+          ewallet: 'E-Wallet (GCash / PayMaya)',
+          card: 'Credit / Debit Card',
+          otc: 'Over-the-Counter'
+        }[method] || 'Payment Details';
+        formTitle.textContent = 'Payment Details — ' + labelText;
+        confMethod.textContent = labelText;
+        confRef.textContent = '—';
+      }
+
+      // Initialize active visuals
+      function markActiveMethod(method){
+        methodLabels.forEach(lbl => {
+          const m = lbl.getAttribute('data-method');
+          if (m === method) lbl.classList.add('active'); else lbl.classList.remove('active');
+          // set radio checked
+          const input = lbl.querySelector('input[type="radio"]');
+          if (input) input.checked = (m === method);
+        });
+      }
+
+      // Click on label -> set method
+      methodLabels.forEach(lbl => {
+        lbl.addEventListener('click', () => {
+          const method = lbl.getAttribute('data-method');
+          markActiveMethod(method);
+          showMethodForm(method);
+        });
+      });
+
+      // Default
+      markActiveMethod('teller');
+      showMethodForm('teller');
+
+      // Small input masks for card fields
+      const cardNumber = document.getElementById('cardNumber');
+      const cardExpiry = document.getElementById('cardExpiry');
+      const cardCvv = document.getElementById('cardCvv');
+
+      function formatCardNumber(value){
+        return value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+      }
+      if (cardNumber){
+        cardNumber.addEventListener('input', (e) => {
+          const pos = e.target.selectionStart;
+          e.target.value = formatCardNumber(e.target.value);
+        });
+      }
+
+      function formatExpiry(value){
+        const v = value.replace(/\D/g,'').slice(0,4);
+        if (v.length >= 3) return v.slice(0,2) + '/' + v.slice(2);
+        if (v.length >= 1 && v.length <= 2) return v;
+        return v;
+      }
+      if (cardExpiry){
+        cardExpiry.addEventListener('input', (e) => {
+          e.target.value = formatExpiry(e.target.value);
+        });
+      }
+
+      if (cardCvv){
+        cardCvv.addEventListener('input', (e) => {
+          e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+        });
+      }
+
+      // Confirm payment: validate visible form fields and show a modal-like alert (demo)
+      const confirmBtn = document.getElementById('confirmPaymentBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      function findVisibleForm(){
+        return methodForms.find(el => !el.classList.contains('d-none'));
+      }
+
+      confirmBtn.addEventListener('click', () => {
+        const visible = findVisibleForm();
+        let valid = true;
+        //check required inputs inside visible form
+        const requiredInputs = visible ? Array.from(visible.querySelectorAll('[required]')) : [];
+        requiredInputs.forEach(inp => {
+          if (!inp.checkValidity()) {
+            inp.classList.add('is-invalid');
+            valid = false;
+          } else {
+            inp.classList.remove('is-invalid');
+          }
+        });
+
+        if (!valid) {
+          // focus first invalid
+          const firstInvalid = visible.querySelector('.is-invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+  
+        const method = selectedMethodInput.value;
+        let refText = '—';
+        if (method === 'ewallet') {
+          refText = document.getElementById('ewalletRef').value || '—';
+        } else if (method === 'bank') {
+          refText = document.getElementById('bankRef').value || '—';
+        } else if (method === 'card') {
+          // mask card number
+          const cn = document.getElementById('cardNumber').value.replace(/\s/g,'');
+          refText = cn ? 'Card •••• ' + cn.slice(-4) : '—';
+        } else if (method === 'otc') {
+          refText = document.getElementById('otcRef').value || '—';
+        } else {
+          refText = 'Pay at office (in-person)';
+        }
+
+        // Update confirmation details
+        confRef.textContent = refText;
+        confAmount.textContent = (document.getElementById('ewalletAmount') && document.getElementById('ewalletAmount').value) ? document.getElementById('ewalletAmount').value : '3395.40';
+
+        // Simulate a confirmation modal or success message
+        const modalHtml = `
+          <div class="modal fade" id="paySuccessModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-body text-center p-4">
+                  <div class="mb-3"><i class="bi bi-check-circle-fill text-success" style="font-size:48px"></i></div>
+                  <h5 class="mb-1">Payment Recorded (Demo)</h5>
+                  <p class="muted">Your payment details have been recorded for reconciliation. Reference: <strong>${refText}</strong></p>
+                  <button class="btn btn-primary" data-bs-dismiss="modal" id="doneBtn">Done</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        const payModal = new bootstrap.Modal(document.getElementById('paySuccessModal'));
+        payModal.show();
+        document.getElementById('paySuccessModal').addEventListener('hidden.bs.modal', function(){
+          // clean up modal element
+          document.getElementById('paySuccessModal').remove();
+        });
+      });
+
+      cancelBtn.addEventListener('click', () => {
+        // Reset forms and selection to default
+        markActiveMethod('teller');
+        showMethodForm('teller');
+      });
+
+      // Accessibility: allow keyboard selection on method labels
+      methodLabels.forEach(lbl => {
+        lbl.tabIndex = 0;
+        lbl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            lbl.click();
+          }
+        });
+      });
+
+      // Keep sidebar active highlight consistent
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.addEventListener('click', (e) => {
+          // desktop only highlight handled by server, keep behavior minimal here
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>

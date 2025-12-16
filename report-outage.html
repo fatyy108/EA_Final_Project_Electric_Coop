@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Report Outage — Electric Cooperative Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --main-light: #ffffff;
+      --main-card-bg: #f8f9fa;
+      --main-hero-light: rgba(255, 255, 255, 0.151);
+      --main-accent: #1e97fd;
+      --main-box-light: #f5f5f5;
+      --main-box-border: #dee2e6;
+      --text-dark: #212529;
+      --text-secondary: #495057;
+    }
+    html,body { height: 100%; }
+    body {
+      background-color: var(--main-light);
+      color: var(--text-dark);
+      font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    }
+
+    /* Navbar like other pages */
+    .navbar {
+      background-color: var(--main-light) !important;
+      border-bottom: 1px solid var(--main-box-border);
+    }
+    .navbar .navbar-brand {
+      font-weight: 500;
+      font-size: 1.25rem;
+      letter-spacing: .5px;
+      color: var(--text-dark) !important;
+    }
+    .navbar .nav-link { color: var(--text-dark) !important; }
+    .navbar .nav-link.active,
+    .navbar .nav-link:focus,
+    .navbar .nav-link:hover { color: var(--main-accent) !important; }
+
+    .app-wrapper { min-height: calc(100vh - 56px); display: flex; flex-direction: column; }
+
+    /* Sidebar */
+    .sidebar { background: transparent; border-right: 1px solid var(--main-box-border); padding: 1rem 0; min-height: calc(100vh - 56px); }
+    .sidebar .nav-link { color: var(--text-secondary); display:flex; align-items:center; gap:.75rem; padding:.6rem 1rem; border-radius:.6rem; }
+    .sidebar .nav-link:hover { background: rgba(30,151,253,0.06); color:var(--text-dark); }
+    .sidebar .nav-link.active { color:#fff; background: linear-gradient(90deg,var(--main-accent),#1675cb); box-shadow: 0 3px 10px rgba(30,151,253,0.12); }
+
+    /* Layout */
+    .page-header {
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom:1rem;
+    }
+    .page-title { font-weight:700; font-size:1.25rem; }
+
+    /* Cards / form */
+    .card { border: 1px solid var(--main-box-border); border-radius:.6rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .outage-alert { border-radius: .5rem; padding: .75rem 1rem; margin-bottom: 1rem; background: linear-gradient(90deg, rgba(30,151,253,0.06), rgba(255,255,255,0)); border: 1px solid rgba(30,151,253,0.12); color: var(--text-dark); }
+    .status-badge.reported { background:#fff3cd; color:#856404; border-radius:.5rem; padding:.35rem .6rem; }
+    .status-badge.investigating { background:#e7f5ff; color:#055160; border-radius:.5rem; padding:.35rem .6rem; }
+    .status-badge.repair { background:#e6f7ef; color:#0b5a2b; border-radius:.5rem; padding:.35rem .6rem; }
+    .status-badge.resolved { background:#e9f7ff; color:#055160; border-radius:.5rem; padding:.35rem .6rem; }
+
+    /* Responsive adjustments */
+    @media (max-width: 991.98px) {
+      .sidebar { border-right:none; min-height:auto; padding-bottom:0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="https://similarpng.com/_next/image?url=https%3A%2F%2Fimage.similarpng.com%2Ffile%2Fsimilarpng%2Fvery-thumbnail%2F2022%2F01%2FLetter-E-new-logo-icon-on-transparent-background-PNG.png&w=750&q=75" alt="" width="32" height="32" class="me-2">
+        Electric Coop
+      </a>
+
+      <!-- Sidebar toggler for small screens -->
+      <button class="btn btn-light d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="energy-monitoring.html" class="nav-link">Energy Monitoring</a></li>
+          <li class="nav-item"><a href="report-outage.html" class="nav-link active">Report Outage</a></li>
+          <li class="nav-item"><a href="login.html" class="nav-link">Sign In</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-wrapper">
+    <div class="container-fluid py-3">
+      <div class="row g-4">
+        <!-- Sidebar (desktop) -->
+        <aside class="col-lg-3 d-none d-lg-block sidebar">
+          <nav class="nav flex-column px-2">
+            <a class="nav-link" href="energy-monitoring.html"><i class="bi bi-graph-up-arrow"></i> Energy Monitoring</a>
+            <a class="nav-link active" href="report-outage.html"><i class="bi bi-exclamation-triangle"></i> Report Outage</a>
+            <a class="nav-link" href="view-bills.html"><i class="bi bi-credit-card"></i> Bills and Payments</a>
+            <a class="nav-link" href="account-settings.html"><i class="bi bi-gear"></i> Account Settings</a>
+          </nav>
+        </aside>
+
+        <!-- Sidebar offcanvas for mobile -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="sidebarOffcanvasLabel">Menu</h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="nav flex-column">
+              <a class="nav-link" href="energy-monitoring.html"><i class="bi bi-graph-up-arrow"></i> Energy Monitoring</a>
+              <a class="nav-link active" href="report-outage.html"><i class="bi bi-exclamation-triangle"></i> Report Outage</a>
+              <a class="nav-link" href="view-bills.html"><i class="bi bi-credit-card"></i> Bills and Payments</a>
+              <a class="nav-link" href="account-settings.html"><i class="bi bi-gear"></i> Account Settings</a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Main area -->
+        <main class="col-lg-9">
+          <div class="page-header mb-3">
+            <div>
+              <div class="page-title">Report Outage</div>
+              <div class="text-muted small">Report a new outage or check current status</div>
+            </div>
+          </div>
+
+          <!-- Active outage alert -->
+          <div id="activeOutageAlert" class="outage-alert d-flex align-items-start gap-3" role="alert" aria-live="polite">
+            <div><i class="bi bi-exclamation-triangle-fill fs-4 text-warning"></i></div>
+            <div>
+              <div style="font-weight:700;">Active outages reported in your area</div>
+              <div class="small text-muted">Our crews are responding. If you are affected, please submit a report below.</div>
+            </div>
+          </div>
+
+          <!-- Two-column layout -->
+          <div class="row g-4">
+            <!-- Left column: Report New Outage form -->
+            <div class="col-12 col-lg-7">
+              <div class="card p-3">
+                <div style="font-weight:700; margin-bottom:.5rem;">Report New Outage</div>
+                <form id="reportForm" novalidate>
+                  <div class="mb-3">
+                    <label for="acct" class="form-label">Account Number</label>
+                    <input id="acct" class="form-control" type="text" readonly value="ACCT-001234">
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="consumer" class="form-label">Consumer Name</label>
+                    <input id="consumer" class="form-control" type="text" readonly value="fatyy108">
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="type" class="form-label">Outage Type <span class="text-danger">*</span></label>
+                    <select id="type" class="form-select" required>
+                      <option value="">Choose...</option>
+                      <option>Total Blackout</option>
+                      <option>Partial Outage</option>
+                      <option>Voltage Fluctuation</option>
+                      <option>Others</option>
+                    </select>
+                    <div class="invalid-feedback">Please select an outage type.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="desc" class="form-label">Description</label>
+                    <textarea id="desc" class="form-control" rows="4" placeholder="Describe the issue (optional)"></textarea>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="area" class="form-label">Affected Area / Location <span class="text-danger">*</span></label>
+                    <input id="area" class="form-control" type="text" placeholder="Barangay, street or landmark" required>
+                    <div class="invalid-feedback">Please provide the affected location.</div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="contact" class="form-label">Contact Number <span class="text-danger">*</span></label>
+                    <input id="contact" class="form-control" type="tel" placeholder="09xxxxxxxxx or +63xxxxxxxxxx" required pattern="^[0-9+ -]{7,20}$">
+                    <div class="invalid-feedback">Please enter a valid contact number.</div>
+                  </div>
+
+                  <div class="d-flex justify-content-end gap-2">
+                    <button type="reset" class="btn btn-outline-secondary">Reset</button>
+                    <button type="submit" class="btn btn-primary" style="background:var(--main-accent); border-color:var(--main-accent);">
+                      <i class="bi bi-exclamation-triangle me-1"></i> Submit
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right column: Current Outage Status -->
+            <div class="col-12 col-lg-5">
+              <div class="card p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div style="font-weight:700;">Current Outage Status</div>
+                  <small class="text-muted">Live</small>
+                </div>
+
+                <div class="mb-2">
+                  <div>Status</div>
+                  <div id="status" class="mt-1"><span class="status-badge reported">Reported</span></div>
+                </div>
+
+                <div class="mb-2">
+                  <div>Estimated restoration time</div>
+                  <div id="eta" class="text-muted mt-1">TBD</div>
+                </div>
+
+                <div class="mb-2">
+                  <div>Technician assigned</div>
+                  <div id="tech" class="text-muted mt-1">—</div>
+                </div>
+
+                <div class="mb-2">
+                  <div>Last update timestamp</div>
+                  <div id="updateTs" class="text-muted mt-1">—</div>
+                </div>
+
+                <div class="mt-3">
+                  <button id="refresh" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-clockwise me-1"></i> Refresh</button>
+                </div>
+              </div>
+
+              <div class="card p-3">
+                <div style="font-weight:700; margin-bottom:.5rem;">Notes</div>
+                <div class="small text-muted">
+                  If power is restored, please update us or confirm via the "Report New Outage" form and choose "Resolved" if applicable.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Outage history table -->
+          <div class="card p-3 mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div style="font-weight:700;">Outage History</div>
+              <div class="small text-muted">Most recent reports</div>
+            </div>
+
+            <div class="table-responsive">
+              <table id="history" class="table table-borderless align-middle mb-0">
+                <thead>
+                  <tr class="text-muted small">
+                    <th>Report Date</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Resolution Date</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2025-11-20 18:32</td>
+                    <td>Total Blackout</td>
+                    <td><span class="badge bg-success text-white">Resolved</span></td>
+                    <td>2025-11-20 20:10</td>
+                    <td>Line fault — repaired</td>
+                  </tr>
+                  <tr>
+                    <td>2025-10-05 09:14</td>
+                    <td>Voltage Fluctuation</td>
+                    <td><span class="badge bg-info text-dark">Under Investigation</span></td>
+                    <td>—</td>
+                    <td>Area isolated for testing</td>
+                  </tr>
+                  <tr>
+                    <td>2025-09-12 06:50</td>
+                    <td>Partial Outage</td>
+                    <td><span class="badge bg-warning text-dark">Being Repaired</span></td>
+                    <td>2025-09-12 11:00</td>
+                    <td>Damaged transformer</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <footer class="border-top py-3 mt-auto">
+      <div class="container d-flex justify-content-between align-items-center">
+        <small class="text-muted">© 2025 Electric Cooperative</small>
+        <div class="text-muted small">Need help? <a href="contact.html" class="text-decoration-none" style="color:var(--main-accent)">Contact support</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+  
+    (function(){
+      const form = document.getElementById('reportForm');
+      const statusEl = document.getElementById('status');
+      const etaEl = document.getElementById('eta');
+      const techEl = document.getElementById('tech');
+      const updateEl = document.getElementById('updateTs');
+      const historyTbody = document.querySelector('#history tbody');
+      const activeAlert = document.getElementById('activeOutageAlert');
+
+      function now() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+      }
+
+      function prependHistory(reportDate, type, statusHtml, resolved, remarks) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + reportDate + '</td>' +
+                       '<td>' + (type || '') + '</td>' +
+                       '<td>' + statusHtml + '</td>' +
+                       '<td>' + (resolved || '—') + '</td>' +
+                       '<td>' + (remarks || '—') + '</td>';
+        historyTbody.insertBefore(tr, historyTbody.firstChild);
+      }
+
+      // Form submit
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          return;
+        }
+
+        const type = document.getElementById('type').value;
+        const desc = document.getElementById('desc').value;
+        const area = document.getElementById('area').value;
+        const contact = document.getElementById('contact').value;
+        const ts = now();
+
+        // Simulate reporting
+        statusEl.innerHTML = '<span class="status-badge reported">Reported</span>';
+        etaEl.textContent = 'TBD';
+        techEl.textContent = '—';
+        updateEl.textContent = ts;
+
+        prependHistory(ts, type, '<span class="badge bg-warning text-dark">Reported</span>', '—', area + (desc ? ' — ' + desc : ''));
+
+        // show a small toast / alert
+        const alertContainer = document.createElement('div');
+        alertContainer.innerHTML = '<div class="alert alert-success alert-dismissible fade show mt-3" role="alert">Outage reported successfully. We will update you via your contact number. <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+        form.parentElement.prepend(alertContainer);
+        setTimeout(() => {
+          try { bootstrap.Alert.getOrCreateInstance(alertContainer.querySelector('.alert')).close(); } catch(e) {}
+        }, 4500);
+
+        // active outage alert
+        if (activeAlert) activeAlert.style.display = '';
+
+        // clear form fields
+        form.reset();
+        form.classList.remove('was-validated');
+      });
+
+      // Refresh button to simulate status updates
+      document.getElementById('refresh').addEventListener('click', function(){
+        const current = statusEl.textContent.trim();
+        if (current === 'Reported') {
+          statusEl.innerHTML = '<span class="status-badge investigating">Under Investigation</span>';
+          techEl.textContent = 'Tcn. Reyes';
+          updateEl.textContent = now();
+        } else if (current === 'Under Investigation') {
+          statusEl.innerHTML = '<span class="status-badge repair">Being Repaired</span>';
+          etaEl.textContent = '2 hrs';
+          updateEl.textContent = now();
+        } else if (current === 'Being Repaired') {
+          statusEl.innerHTML = '<span class="status-badge resolved">Resolved</span>';
+          etaEl.textContent = 'Restored';
+          updateEl.textContent = now();
+        } else {
+          statusEl.innerHTML = '<span class="status-badge reported">Reported</span>';
+          updateEl.textContent = now();
+        }
+      });
+
+    
+      document.querySelectorAll('.sidebar .nav-link, .offcanvas .nav-link').forEach(el => {
+        el.addEventListener('click', (e) => {
+          document.querySelectorAll('.sidebar .nav-link, .offcanvas .nav-link').forEach(n => n.classList.remove('active'));
+          e.currentTarget.classList.add('active');
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
